@@ -1,0 +1,7 @@
+venv/
+.venv/
+__pycache__/
+data/raw/*
+!data/raw/.gitkeep
+models/*.joblib
+.DS_Store
