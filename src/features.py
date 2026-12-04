@@ -23,7 +23,7 @@ FEATURE_COLS: List[str] = [
     "dow_sin",
     "dow_cos",
     "is_weekend",
-    "is_hour_rush",
+    "is_rush_hour",
     "temp_c",
     "precip_mm",
     "wind_kmh",
@@ -65,7 +65,7 @@ def engineer_features(df: pd.DataFrame, drop_na_lags: bool = True) -> pd.DataFra
 
     data["is_weekend"] = (dow >=5).astype(int)
     # Weekday commuter peaks: 7-9 AM and 4-7 PM
-    data["in_rush_hour"] = (
+    data["is_rush_hour"] = (
         (data["is_weekend"] == 0) & (hour.isin([7, 8, 9, 16, 17, 18, 19]))
     ).astype(int)
 
