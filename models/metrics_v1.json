@@ -1,0 +1,13 @@
+{
+  "baseline": {
+    "mae": 1.8418,
+    "rmse": 2.8385,
+    "wape_pct": 62.69
+  },
+  "lightgbm": {
+    "mae": 1.4211,
+    "rmse": 2.1379,
+    "wape_pct": 48.37
+  },
+  "mae_improvement_pct": 22.84
+}
