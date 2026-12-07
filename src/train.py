@@ -79,7 +79,7 @@ def optimize_price_multiplier(
             "expected_demand": round(float(expected_demand), 2),
             "baseline_revenue": round(float(base_demand * base_price), 2),
             "optimized_revenue": round(float(expected_demand * base_price * best_mult), 2),
-            "aplied_elasticity": round(float(elasticity), 2),
+            "applied_elasticity": round(float(elasticity), 2),
         }
 
     # Capacity-aware penalty: prevent extreme prices that kill utilization
@@ -97,7 +97,7 @@ def optimize_price_multiplier(
         "expected_demand": round(opt_demand, 2),
         "baseline_revenue": round(base_rev, 2),
         "optimized_revenue": round(opt_rev, 2),
-        "aplied_elasticity": round(float(elasticity), 2),
+        "applied_elasticity": round(float(elasticity), 2),
     }
 
 
