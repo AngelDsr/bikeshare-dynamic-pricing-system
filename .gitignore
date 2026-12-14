@@ -1,7 +1,32 @@
-venv/
+# Python & Virtual Environments
 .venv/
+venv/
+env/
 __pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# Raw & Processed Datasets (Keep repo lightweight; generated via src/ingest.py & src/features.py)
 data/raw/*
+data/processed/*
 !data/raw/.gitkeep
-models/*.joblib
+!data/processed/.gitkeep
+
+# Note: Keep models/pipeline_v1.joblib and models/metrics_v1.json tracked!
+# They are small (~1.5 MB) and allow immediate API/Docker execution after git clone.
+
+# Environment Variables & Secrets
+.env
+.env.*
+
+# OS & Editor Artifacts
 .DS_Store
+Thumbs.db
+.vscode/
+.idea/
