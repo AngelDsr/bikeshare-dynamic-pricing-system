@@ -8,9 +8,9 @@ An end-to-end machine learning decision engine for urban micromobility (**Capita
 
 Urban bikeshare networks suffer from severe spatial-temporal demand imbalances: commuter hubs overflow during weekday rush hours while quiet residential docks sit underutilized. Because historical public trip logs have static pricing, this system decouples pricing into a **two-stage architecture**:
 
-1. **Stage 1 — Baseline Demand Forecaster ($\hat{D}_0$):**  
+1. **Stage 1 — Baseline Demand Forecaster** ($\hat{D}_0$):  
    A **LightGBM Regressor** trained with a **Tweedie loss objective** (`tweedie_variance_power=1.3`) to model zero-inflated, right-skewed hourly station counts (`33.4%` zero-demand hours) while guaranteeing strictly non-negative predictions.
-2. **Stage 2 — Economic Optimization Layer ($R(p) = p \cdot D(s)$):**  
+2. **Stage 2 — Economic Optimization Layer** ($R(p) = p \cdot D(s)$):
    Wraps $\hat{D}_0$ inside a constant-elasticity demand curve $D(p) = \hat{D}_0 \cdot (p / p_0)^{-\epsilon}$, where price elasticity $\epsilon$ adapts dynamically to commuter urgency (`is_rush_hour`) and weather friction (`is_raining`), paired with a utilization guardrail that applies a `0.90x` discount during low-demand hours (`< 3 trips/hr`).
 
 ---
