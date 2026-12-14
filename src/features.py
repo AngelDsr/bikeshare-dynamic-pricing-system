@@ -56,7 +56,7 @@ def engineer_features(df: pd.DataFrame, drop_na_lags: bool = True) -> pd.DataFra
 
     # 2. Calendar & Cyclical Encodings
     hour = data["timestamp_hour"].dt.hour
-    dow = data["timestamp_hour"].dt.dayofweek # Monday = 0, Sunday = 6
+    dow = data["timestamp_hour"].dt.day_of_week # Monday = 0, Sunday = 6
 
     data["hour_sin"] = np.sin(2 * np.pi * hour / 24.0)
     data["hour_cos"] = np.cos(2 * np.pi * hour / 24.0)
