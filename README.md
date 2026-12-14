@@ -49,7 +49,7 @@ dynamic-pricing-system/
 │   ├── test_features.py     # Unit tests verifying zero future leakage & station isolation
 │   └── test_api.py          # Automated FastAPI endpoint & schema validation tests
 ├── Dockerfile               # Multi-service Python 3.12 + libgomp1 container image
-├── docker-compose.yml       # Orchestrates FastAPI (:8000) and Streamlit (:8501) with healthchecks
+├── compose.yml       # Orchestrates FastAPI (:8000) and Streamlit (:8501) with healthchecks
 └── requirements.txt
 ```
 
