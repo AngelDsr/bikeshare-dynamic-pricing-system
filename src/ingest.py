@@ -123,7 +123,6 @@ def build_processed_dataset() -> None:
 
     # Step B: Fetch matching weather data and register as a DuckDB virtual table 
     df_weather = fetch_historical_weather(start_str, end_str)
-    # con.register("weather_tbl", df_weather)
 
     # Step C: Create complete (Station x Hour) grid, fill missing hours with 0, and join weather
     cur = con.cursor()
